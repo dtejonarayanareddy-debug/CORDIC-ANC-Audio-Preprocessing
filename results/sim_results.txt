@@ -1,0 +1,43 @@
+== 1. moving-average FIR (impulse response, shift-add == multiplier) ==
+PASS: impulse response correct; shift-add FIR == multiplier FIR (5000+ random samples)
+
+== 2. standalone CORDIC sin/cos accuracy vs iterations K ==
+CORDIC_SINCOS K=2  points=4096  max_err=12808.5 LSB  rms_err=5478.83 LSB  latency=3 clk
+CORDIC_SINCOS K=4  points=4096  max_err=4070.8 LSB  rms_err=1648.40 LSB  latency=5 clk
+CORDIC_SINCOS K=6  points=4096  max_err=1006.4 LSB  rms_err=415.90 LSB  latency=7 clk
+CORDIC_SINCOS K=8  points=4096  max_err=255.4 LSB  rms_err=103.80 LSB  latency=9 clk
+CORDIC_SINCOS K=10  points=4096  max_err=63.4 LSB  rms_err=26.09 LSB  latency=11 clk
+CORDIC_SINCOS K=12  points=4096  max_err=18.3 LSB  rms_err=6.77 LSB  latency=13 clk
+CORDIC_SINCOS K=14  points=4096  max_err=9.4 LSB  rms_err=2.56 LSB  latency=15 clk
+CORDIC_SINCOS K=16  points=4096  max_err=8.4 LSB  rms_err=2.20 LSB  latency=17 clk
+PASS: max error within 16.0 LSB
+
+== 3. ANC, adaptive K, five input SNR levels ==
+ANC_COMPARE NOISE_SHIFT=0 FIXED_K=0 | mic SNR true=-1.4 dB est=3.6 dB | final K=16 | baseline mismatches=0 (max |err|=0) | CORDIC residual rms=1.35 LSB max=7 LSB | noise reduction=61.7 dB | overrun=0
+PASS: baseline bit-exact, no CORDIC overrun
+ANC_COMPARE NOISE_SHIFT=0 FIXED_K=0 | mic SNR true=10.7 dB est=14.6 dB | final K=12 | baseline mismatches=0 (max |err|=0) | CORDIC residual rms=20.09 LSB max=73 LSB | noise reduction=38.3 dB | overrun=0
+PASS: baseline bit-exact, no CORDIC overrun
+ANC_COMPARE NOISE_SHIFT=1 FIXED_K=0 | mic SNR true=16.7 dB est=20.2 dB | final K=8 | baseline mismatches=0 (max |err|=0) | CORDIC residual rms=15.38 LSB max=37 LSB | noise reduction=34.6 dB | overrun=0
+PASS: baseline bit-exact, no CORDIC overrun
+ANC_COMPARE NOISE_SHIFT=2 FIXED_K=0 | mic SNR true=22.7 dB est=25.6 dB | final K=4 | baseline mismatches=0 (max |err|=0) | CORDIC residual rms=142.19 LSB max=340 LSB | noise reduction=9.3 dB | overrun=0
+PASS: baseline bit-exact, no CORDIC overrun
+ANC_COMPARE NOISE_SHIFT=3 FIXED_K=0 | mic SNR true=28.7 dB est=29.1 dB | final K=4 | baseline mismatches=0 (max |err|=0) | CORDIC residual rms=71.11 LSB max=171 LSB | noise reduction=9.3 dB | overrun=0
+PASS: baseline bit-exact, no CORDIC overrun
+
+== 4. ANC accuracy vs fixed K (mic SNR ~ 11 dB) ==
+ANC_COMPARE NOISE_SHIFT=0 FIXED_K=2 | mic SNR true=10.7 dB est=14.6 dB | final K=2 | baseline mismatches=0 (max |err|=0) | CORDIC residual rms=0.70 LSB max=1 LSB | noise reduction=67.4 dB | overrun=0
+PASS: baseline bit-exact, no CORDIC overrun
+ANC_COMPARE NOISE_SHIFT=0 FIXED_K=3 | mic SNR true=10.7 dB est=14.6 dB | final K=3 | baseline mismatches=0 (max |err|=0) | CORDIC residual rms=1240.75 LSB max=2969 LSB | noise reduction=2.5 dB | overrun=0
+PASS: baseline bit-exact, no CORDIC overrun
+ANC_COMPARE NOISE_SHIFT=0 FIXED_K=4 | mic SNR true=10.7 dB est=14.6 dB | final K=4 | baseline mismatches=0 (max |err|=0) | CORDIC residual rms=568.69 LSB max=1361 LSB | noise reduction=9.3 dB | overrun=0
+PASS: baseline bit-exact, no CORDIC overrun
+ANC_COMPARE NOISE_SHIFT=0 FIXED_K=6 | mic SNR true=10.7 dB est=14.6 dB | final K=6 | baseline mismatches=0 (max |err|=0) | CORDIC residual rms=71.60 LSB max=171 LSB | noise reduction=27.3 dB | overrun=0
+PASS: baseline bit-exact, no CORDIC overrun
+ANC_COMPARE NOISE_SHIFT=0 FIXED_K=8 | mic SNR true=10.7 dB est=14.6 dB | final K=8 | baseline mismatches=0 (max |err|=0) | CORDIC residual rms=30.69 LSB max=73 LSB | noise reduction=34.6 dB | overrun=0
+PASS: baseline bit-exact, no CORDIC overrun
+ANC_COMPARE NOISE_SHIFT=0 FIXED_K=10 | mic SNR true=10.7 dB est=14.6 dB | final K=10 | baseline mismatches=0 (max |err|=0) | CORDIC residual rms=1.64 LSB max=3 LSB | noise reduction=60.1 dB | overrun=0
+PASS: baseline bit-exact, no CORDIC overrun
+ANC_COMPARE NOISE_SHIFT=0 FIXED_K=12 | mic SNR true=10.7 dB est=14.6 dB | final K=12 | baseline mismatches=0 (max |err|=0) | CORDIC residual rms=2.84 LSB max=8 LSB | noise reduction=55.3 dB | overrun=0
+PASS: baseline bit-exact, no CORDIC overrun
+ANC_COMPARE NOISE_SHIFT=0 FIXED_K=16 | mic SNR true=10.7 dB est=14.6 dB | final K=16 | baseline mismatches=0 (max |err|=0) | CORDIC residual rms=0.89 LSB max=3 LSB | noise reduction=65.4 dB | overrun=0
+PASS: baseline bit-exact, no CORDIC overrun
